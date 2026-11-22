@@ -31,7 +31,7 @@ Chủ động xem xét vấn đề khác phát sinh từ môn/dạng đề thự
 Xuất `review.md`, gồm:
 
 1. Tổng quan, phiên bản/file đề đang kiểm định và các giới hạn nguồn còn có ảnh hưởng.
-2. Nhận xét theo từng câu/ý/nhóm ngữ liệu, kể cả mô tả hình. Câu đạt ghi ngắn; câu có vấn đề nêu vị trí, căn cứ, ảnh hưởng và hướng xử lý. Không cần chép lại đề hoặc lời giải dài.
+2. Nhận xét theo từng câu/ý/nhóm ngữ liệu, kể cả mô tả hình. Câu đạt ghi ngắn; câu có vấn đề nêu vị trí, căn cứ, ảnh hưởng và hướng xử lý. Không cần chép lại đề hoặc lời giải dài. Ghi mức độ khó đánh giá theo thang đã hiệu chuẩn trước đó cho mỗi câu.
 3. Đánh giá toàn đề về cấu trúc, bao phủ, độ khó, thời lượng nếu có, tính nguyên bản và đáp án.
 4. Danh sách ưu tiên: lỗi làm câu không hợp lệ hoặc ngoài phạm vi trước, rồi vấn đề chất lượng, sau đó gợi ý tùy chọn.
 

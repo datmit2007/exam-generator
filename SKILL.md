@@ -5,7 +5,7 @@ description: Tạo đề thi tham khảo giữa kỳ, cuối kỳ hoặc đề l
 
 # Exam Generator
 
-Tạo và hoàn thiện đề tham khảo theo tài liệu của học phần, không yêu cầu file cấu hình riêng cho từng môn. Hướng dẫn và tên file của skill dùng chung cho mọi môn; ngôn ngữ đề theo yêu cầu hoặc tài liệu học phần, mặc định tiếng Việt nếu không rõ.
+Tạo và hoàn thiện đề tham khảo theo tài liệu của học phần. Hướng dẫn và tên file của skill dùng chung cho mọi môn; ngôn ngữ đề theo yêu cầu hoặc tài liệu học phần, mặc định tiếng Việt nếu không rõ.
 
 
 ## Chọn bước
@@ -17,8 +17,8 @@ Tạo và hoàn thiện đề tham khảo theo tài liệu của học phần, k
 | Sửa đề | [revise.md](references/revise.md); tra sources.md/generate.md khi cần xác minh | `exam-final.md` |
 | Xuất PDF | Chỉ [export-pdf.md](references/export-pdf.md) | `exam.pdf` |
 
-- Mỗi prompt chỉ làm bước được gọi, không tự chạy các bước tiếp theo. Nếu người dùng chỉ nói “dùng skill” mà chưa rõ công việc, hỏi bước cần làm.
-- Workflow dự kiến: phiên A tạo đề; phiên B nhận file và lần lượt kiểm định, sửa, xuất PDF bằng ba prompt riêng. Không tự mở chat, gọi subagent hoặc bắt buộc thêm phiên kiểm định. Phiên B được đọc đáp án ngay.
+- Mỗi prompt chỉ làm bước được gọi, không tự chạy các bước tiếp theo. 
+- Workflow dự kiến: phiên A tạo đề; phiên B nhận file và lần lượt kiểm định, sửa, xuất PDF bằng ba prompt riêng. 
 - Ba bước đầu (tạo đề, kiểm định, sửa đề) chỉ tạo đầu ra dạng Markdown/text; chưa dựng hình, dàn LaTeX hay xuất PDF. Vẫn đọc và phân tích tài liệu đầu vào ở dạng Markdown/text, PDF hoặc ảnh đính kèm, bao gồm chữ, công thức, bảng, đồ thị và hình minh họa. Không yêu cầu người dùng cung cấp bản text nếu có thể đọc trực tiếp nguồn. Chỉ yêu cầu bổ sung hoặc làm rõ khi nội dung cần thiết không đọc được hoặc còn mơ hồ; không tự đoán dữ kiện. Hình cần có trong đề được ghi bằng mô tả text để dựng ở bước xuất PDF.
 - Bước PDF chuyển nguyên nội dung đã chốt; không giải bài, đánh giá độ khó hay sửa nội dung chuyên môn.
 

@@ -1,6 +1,6 @@
 # Bước 1 — Tạo đề Markdown
 
-Đọc sources.md trước. Tạo đề tham khảo giữa kỳ, cuối kỳ hoặc đề luyện tập cho học phần được yêu cầu; hình thức, số câu và khối lượng theo đề chính thức, yêu cầu của người dùng hoặc căn cứ thay thế đã xác định. Không giới hạn ở một môn, trắc nghiệm hay một số câu cố định.
+Đọc sources.md trước. Tạo đề tham khảo giữa kỳ, cuối kỳ hoặc đề luyện tập cho học phần được yêu cầu; hình thức, số câu và khối lượng theo đề chính thức, yêu cầu của người dùng hoặc căn cứ thay thế đã xác định. 
 
 ## 1. Chốt thiết kế của lượt tạo
 
@@ -69,6 +69,7 @@ Dựa trên phạm vi đã chốt từ tài liệu và đề mẫu, chủ độn
 - Phương án nhiễu xuất phát từ lỗi hiểu, áp dụng hoặc lập luận có thể gặp. Viết các lựa chọn ở cùng cấp độ trả lời, với cấu trúc và mức độ chi tiết tương xứng. Tránh lựa chọn vô lý, trùng nghĩa hoặc chứa nhau ngoài chủ ý. Dùng cách nói tuyệt đối, giới hạn hoặc có điều kiện khi phạm vi đó có ý nghĩa chuyên môn. Không ép phân bố chữ cái cân bằng bằng cách làm hỏng câu.
 
 Khi một lựa chọn trắc nghiệm ghép nhiều thành phần, thiết kế các phương án để thí sinh phải xét từng thành phần mà câu chủ đích đánh giá. Rà soát toàn đề để tránh lặp lại máy móc về cấu trúc phương án. Chọn số ý theo mục tiêu từng câu và cấu trúc đề đã chốt, kể cả cấu trúc của đề tham khảo được dùng làm chuẩn.
+
 - Tự luận/tính toán/chứng minh: xác định rõ sản phẩm cần nộp và độ sâu mong muốn. Với câu mở, có thể có nhiều cách trả lời hợp lệ; tiêu chí đánh giá phải cho phép chúng. Không dùng yêu cầu “một đáp án đúng duy nhất” cho bài nghị luận hoặc phân tích mở.
 - Đề hỗn hợp: giữ số phần, tỷ lệ dạng câu, điểm và quy tắc chọn câu theo thiết kế. Kiểm tra tổng điểm khi có thang điểm và số câu thí sinh phải làm khi có lựa chọn.
 - Ngữ liệu/tình huống/dữ liệu dùng chung phải đủ để làm các câu; không để câu trước vô tình tiết lộ câu sau. Nếu dữ liệu được giả lập, diễn đạt phù hợp, không gán nguồn hoặc sự kiện thật chưa xác minh. Với yêu cầu dựa trên trích đoạn cụ thể, dùng nguồn được phép và không bịa trích dẫn.
