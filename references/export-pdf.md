@@ -2,9 +2,9 @@
 
 ## Giới hạn công việc
 
-Chỉ dùng bản Markdown người dùng chỉ định làm chuẩn, cùng các tài nguyên hình và yêu cầu trình bày liên quan. Có thể xuất trực tiếp từ `exam.md` hoặc `exam-final.md`; không bắt buộc có báo cáo kiểm định. Nếu không rõ bản nào là bản chốt, xác định trước khi xuất.
+Trong quy trình đầy đủ, Reviser dùng bản `exam-final.md` đã chốt sau Revise, cùng các tài nguyên hình và yêu cầu trình bày liên quan. Khi gọi riêng Export PDF, dùng bản Markdown người dùng chỉ định, kể cả `exam.md` chỉ có đề bài. Không bắt buộc có báo cáo kiểm định. Nếu không rõ bản nào là bản chốt, xác định trước khi xuất.
 
-Thông thường `exam-final.md` đã được bước sửa bỏ dòng `Mức khó yêu cầu`. Nếu người dùng chọn xuất trực tiếp bản đầu còn dòng này, giữ nguyên theo nguồn; không tự xóa tại bước PDF. Chỉ bỏ dòng khi người dùng yêu cầu rõ ràng.
+Nếu bản Markdown được chỉ định có dòng `Mức khó yêu cầu`, giữ theo nguồn trừ khi người dùng yêu cầu bỏ dòng này.
 
 Không đọc lại đề chính thức, giải bài, chấm đáp án, đánh giá phạm vi/độ khó hoặc viết lại câu hỏi. Giữ nguyên tiêu đề, chữ, dữ kiện, công thức, ký hiệu, câu/ý, ngữ liệu, code, thứ tự lựa chọn, điểm và đáp án. Nếu nguồn thiếu phần đáp án hoặc chỉ có đề, không tự tạo thêm.
 
@@ -71,7 +71,7 @@ Render và quan sát từng trang của chính PDF đã xuất. Đối chiếu v
 1. Đủ phần, câu/ý, ngữ liệu, lựa chọn, bảng/code và đáp án; đúng thứ tự, nhãn, số liệu và ký hiệu.
 2. Mỗi block hình được thay bằng hình đúng mô tả tại đúng vị trí, không thêm hoặc mất dữ kiện.
 3. Phông, dấu, công thức, khoảng cách, lề, ngắt trang và bảng không lỗi; không có chữ cắt, nhãn chồng hoặc dòng tràn.
-4. Đáp án khớp nguồn, nằm sau toàn đề và bắt đầu trang mới; không có lời giải bị chèn vào phần câu hỏi.
+4. Nếu có phần đáp án, nội dung khớp nguồn, nằm sau toàn đề và bắt đầu ở trang mới. Không chèn lời giải vào phần câu hỏi.
 
 Sửa lỗi chuyển đổi/dàn trang trong tệp trung gian rồi biên dịch và xem lại trang bị ảnh hưởng; nếu bố cục dồn trang thay đổi, kiểm tra cả các trang tiếp theo. Không sửa Markdown đầu vào. Nếu không render/quan sát được, nói rõ phần kiểm tra hình thức chưa thực hiện, không khẳng định đã kiểm tra đầy đủ.
 

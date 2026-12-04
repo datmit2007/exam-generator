@@ -8,9 +8,9 @@ Exam Generator provides a structured workflow for creating midterm exams, final 
 
 Exam Generator supports four main tasks:
 
-- **Generate** — create a midterm, final, or practice exam from the provided course materials.
-- **Review** — validate an exam for correctness, scope, difficulty, structure, answer quality, and consistency.
-- **Revise** — correct verified issues while preserving the intended structure and difficulty profile.
+- **Generate** — create a midterm, final, or practice exam and its context from the provided course materials.
+- **Review** — solve the exam independently and assess correctness, scope, difficulty, structure, answer quality, and consistency.
+- **Revise** — correct verified issues and finalize the answers while preserving the intended structure and difficulty profile.
 - **Export** — convert a finalized Markdown exam into a formatted PDF without changing its academic content.
 
 ## Supported Inputs
@@ -28,13 +28,11 @@ Multiple source types can be used together when needed.
 
 ## Workflow
 
-The typical workflow is:
+One request to create an exam runs `Generate → Review → Revise → Export PDF` by default. The parent agent generates the exam and coordinates the workflow. For long source materials, it may delegate source analysis or drafting to supporting agents.
 
-`Generate → Review → Revise → Export`
+Generate writes the question-only `exam.md` and the shared specification `exam-context.md` with the agreed requirements, sources, calibrated difficulty scale, and target profile. An independent Reviewer solves the exam and records its answers and findings in `review.md`. A separate Reviser checks the findings, corrects the exam, finalizes the answers in the requested format, and exports `exam.pdf` from the finalized `exam-final.md`. Each of these two agents starts with a fresh context and receives only the instructions and inputs needed for its task.
 
-Each stage is independent. A stage can be used directly when its required inputs are already available, so running the complete workflow is not required for every task.
-
-Generation produces both the exam and a compact context file containing the decisions and source information needed by later stages.
+You can also request any stage on its own when its inputs are available.
 
 ## Difficulty Levels
 
@@ -58,9 +56,13 @@ See [`references/generate.md`](references/generate.md) for the full calibration 
 
 Example prompts:
 
-**Generate**
+**Full workflow**
 
 > Generate a level 3 practice exam with 25 multiple-choice questions from the attached materials.
+
+**Generate only**
+
+> Only draft the level 3 practice exam in Markdown.
 
 **Review**
 

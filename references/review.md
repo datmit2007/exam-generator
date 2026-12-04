@@ -2,9 +2,9 @@
 
 ## Đầu vào và phạm vi
 
-Đọc toàn bộ đề cần kiểm định, `exam-context.md` nếu có, yêu cầu hiện tại, các nguồn đã chọn và tài liệu bổ trợ liên quan theo sources.md. Có thể đọc đáp án ngay; không yêu cầu che đáp án hoặc thêm phiên mới.
+Đọc toàn bộ phần đề bài cần kiểm định, `exam-context.md` nếu có, yêu cầu hiện tại, các nguồn đã chọn và tài liệu bổ trợ liên quan theo sources.md. Trong quy trình đầy đủ, Reviewer nhận đề và bản đặc tả từ agent cha trong ngữ cảnh độc lập.
 
-Đọc dòng `Mức khó yêu cầu` ngay dưới tiêu đề bản đề đầu để xác định mục tiêu kiểm định; đây là ghi chú bàn giao tạm, không phải lỗi trình bày của đề. Đối chiếu với context nếu có; yêu cầu mới rõ ràng của người dùng được ưu tiên. Nếu dòng này và context mâu thuẫn mà chưa rõ bản nào mới hơn, hỏi lại. Nếu không có thông tin mức khó ở bất kỳ đầu vào nào, không tự áp mặc định của bước tạo; vẫn kiểm tra nội dung và hỏi mức khó khi cần kết luận đạt yêu cầu. Ghi mức khó đã dùng để đánh giá vào phần tổng quan của báo cáo.
+Xác định mức khó và profile mục tiêu từ `exam-context.md`. Yêu cầu mới rõ ràng của người dùng được ưu tiên. Nếu đề đầu vào có dòng `Mức khó yêu cầu`, dùng làm thông tin bổ sung. Nếu dòng này và context mâu thuẫn mà chưa rõ yêu cầu nào đã chốt, hỏi lại. Nếu không có thông tin mức khó ở bất kỳ đầu vào nào, vẫn kiểm tra nội dung và chỉ hỏi mức khó khi cần kết luận đề đạt mục tiêu. Phần tổng quan báo cáo ghi mục tiêu độ khó đã dùng hoặc giới hạn đánh giá khi thiếu căn cứ.
 
 Nếu `exam-context.md` có thang hiệu chuẩn 1–5, dùng chính thang đó làm chuẩn đánh giá và không tự tạo một cách hiểu mới về các mức. Nếu context không có thang nhưng đủ nguồn để đánh giá độ khó, tái dựng thang theo nguyên tắc trong generate.md trước khi kết luận đề có đạt mức mục tiêu hay không.
 
@@ -12,7 +12,7 @@ Nếu người dùng giao đề có sẵn không có context, khôi phục yêu 
 
 ## Cách kiểm định
 
-Tự giải hoặc đánh giá từng câu với các điều kiện thực tế; không mặc định đáp án có sẵn là đúng. Trọng tâm bao gồm chất lượng ra đề, phạm vi, tính mới và độ khó, không chỉ so bảng đáp án. Nếu gặp nội dung chuyên sâu chưa chắc chắn, chủ động xác minh bằng nguồn uy tín trên internet.
+Tự giải hoặc đánh giá từng câu từ đề bài với các điều kiện thực tế. Nếu đề có sẵn kèm đáp án, giải từ phần câu hỏi trước rồi mới đối chiếu đáp án được cung cấp và ghi chênh lệch có căn cứ. Kiểm định cả chất lượng ra đề, phạm vi, tính mới và độ khó. Nếu gặp nội dung chuyên sâu chưa chắc chắn, chủ động xác minh bằng nguồn uy tín trên internet.
 
 - Kiểm tra đủ dữ kiện, mô hình/quy ước, ký hiệu, đơn vị, độ chính xác, ngữ liệu, bảng/code và mô tả hình. Câu phải làm được với kiến thức/công cụ được phép.
 - Với trắc nghiệm, kiểm tra từng lựa chọn, số đáp án đúng theo dạng câu và cơ sở chuyên môn của phương án nhiễu. Xác định phần lời dẫn yêu cầu thí sinh chọn và rà những vế giải thích theo generate.md.
@@ -31,8 +31,9 @@ Chủ động xem xét vấn đề khác phát sinh từ môn/dạng đề thự
 Xuất `review.md`, gồm:
 
 1. Tổng quan, phiên bản/file đề đang kiểm định và các giới hạn nguồn còn có ảnh hưởng.
-2. Nhận xét theo từng câu/ý/nhóm ngữ liệu, kể cả mô tả hình. Câu đạt ghi ngắn; câu có vấn đề nêu vị trí, căn cứ, ảnh hưởng và hướng xử lý. Không cần chép lại đề hoặc lời giải dài. Ghi mức độ khó đánh giá theo thang đã hiệu chuẩn trước đó cho mỗi câu.
-3. Đánh giá toàn đề về cấu trúc, bao phủ, độ khó, thời lượng nếu có, tính nguyên bản và đáp án.
-4. Danh sách ưu tiên: lỗi làm câu không hợp lệ hoặc ngoài phạm vi trước, rồi vấn đề chất lượng, sau đó gợi ý tùy chọn.
+2. Nhận xét theo từng câu/ý/nhóm ngữ liệu, kể cả mô tả hình. Câu đạt ghi ngắn; câu có vấn đề nêu vị trí, căn cứ, ảnh hưởng và hướng xử lý. Không cần chép lại đề hoặc lời giải dài. Ghi mức khó của mỗi câu theo thang đã hiệu chuẩn khi có đủ căn cứ.
+3. Đáp án tự giải cho mọi câu/ý. Ghi lựa chọn hoặc kết quả theo dạng câu. Với tự luận và câu mở, ghi kết quả, ý chính hoặc tiêu chí chấp nhận, kèm điểm theo ý nếu đã xác định. Nêu căn cứ ngắn khi cần xác minh. Nếu câu thiếu dữ kiện, có nhiều đáp án ngoài chủ ý hoặc chưa thể kết luận, ghi rõ vấn đề và các kết quả có căn cứ.
+4. Đánh giá toàn đề về cấu trúc, bao phủ, độ khó, thời lượng nếu có, tính nguyên bản và đáp án.
+5. Danh sách ưu tiên: lỗi làm câu không hợp lệ hoặc ngoài phạm vi trước, rồi vấn đề chất lượng, sau đó gợi ý tùy chọn.
 
 Chỉ phân tích và viết báo cáo. Không sửa file đề, không xuất đề thay thế, không dựng hình hoặc PDF. Không đánh dấu toàn đề “đạt” khi vẫn còn phần quan trọng chưa kiểm tra.

@@ -4,7 +4,7 @@
 
 ## 1. Chốt thiết kế của lượt tạo
 
-Xác định tên học phần, loại đề, phạm vi, cấu trúc phần/câu/ý, thời lượng và điểm nếu có, dạng đáp án, mức khó, quy ước và công cụ thí sinh được dùng. Lập phân bố chủ đề, kiểu suy luận và khối lượng trước khi viết. Phân bố tự nhiên theo mức độ quan trọng trong nguồn; không ép mỗi chương có số câu bằng nhau.
+Xác định tên học phần, loại đề, phạm vi, cấu trúc phần/câu/ý, thời lượng và điểm nếu có, mức khó, quy ước và công cụ thí sinh được dùng. Ghi yêu cầu trình bày đáp án cuối cùng nếu có. Lập phân bố chủ đề, kiểu suy luận và khối lượng trước khi viết. Phân bố tự nhiên theo mức độ quan trọng trong nguồn; không ép mỗi chương có số câu bằng nhau.
 
 Với đề đọc hiểu/tình huống/lập trình, tính cả độ dài ngữ liệu, dữ liệu và phần trả lời. Nếu dạng đánh giá cần âm thanh, dụng cụ thực nghiệm hoặc thao tác ngoài văn bản, không âm thầm biến thành câu hỏi lý thuyết; xác định có thể mô phỏng hợp lệ bằng dữ liệu text hay cần người dùng bổ sung tài nguyên/yêu cầu chuyển dạng.
 
@@ -102,17 +102,20 @@ Sau khi hoàn thành bản nháp, đánh giá lại độ khó thực tế của
 
 Rà toàn đề về phạm vi, khối lượng, mức khó, độ bao phủ, trùng lặp và tính nguyên bản. Sửa câu có vấn đề trước khi hoàn tất. Không coi việc tự kiểm tra là bằng chứng đề không thể có lỗi.
 
-Xuất `exam.md` theo tiêu đề quy định trong SKILL.md. Ngay dưới tiêu đề, ghi `Mức khó yêu cầu: <số mức 1–5 và tên mức theo cột áp dụng>` theo lựa chọn đã chốt của người dùng. Dòng này giúp phiên kiểm định đọc được yêu cầu ngay trong file đề và sẽ được xóa ở bước sửa; ghi cùng mức khó và trường hợp có/không có đề tham chiếu trong `exam-context.md`.
+Xuất `exam.md` theo tiêu đề quy định trong SKILL.md, gồm hướng dẫn làm bài cần thiết, ngữ liệu và toàn bộ phần/câu/ý. Hướng dẫn chọn câu, thao tác trả lời và block mô tả hình là một phần của đề khi cần để làm bài. Đọc lại file đã xuất để đối chiếu số phần/câu/ý và nội dung với bản đã rà soát.
 
-Phần câu hỏi không chứa lời giải, đánh dấu đáp án đúng, nguồn của từng câu hay ghi chú cho người tạo đề. Hướng dẫn chọn câu/chọn nhiều đáp án và ngữ liệu cần làm bài được phép xuất hiện.
+Giữ đáp án và lời giải tự kiểm tra trong quá trình làm việc. `exam.md` không chứa đáp án, lời giải, dấu hiệu đánh dấu lựa chọn đúng, nguồn của từng câu hoặc ghi chú bàn giao. Mức khó được ghi trong `exam-context.md`.
 
-Sau toàn bộ câu hỏi, mặc định thêm **BẢNG ĐÁP ÁN** cho phần khách quan: số câu/ý và đáp án tương ứng. Với tự luận hoặc câu mở, thêm **GỢI Ý ĐÁP ÁN** ngắn: kết quả/ý chính/tiêu chí chấp nhận, điểm theo ý nếu thang điểm đã xác định; không tự thêm lời giải dài. Đề hỗn hợp dùng cả hai phần khi cần. Nếu người dùng yêu cầu chỉ có đề, tách đáp án hoặc lời giải chi tiết, làm đúng yêu cầu đó.
+### Bản đặc tả `exam-context.md`
 
-Đọc lại file đã xuất để đối chiếu số câu, các phần và đáp án với bản rà soát. Generator tự kiểm tra mức khó trong quá trình tạo và điều chỉnh đề nếu cần, nhưng không đưa đánh giá của chính Generator về mức khó thực tế đã đạt vào `exam-context.md`. Không ghi phân bố mức khó thực tế hoặc nhãn mức khó từng câu do Generator tự chấm; về độ khó, chỉ giữ mức khó mục tiêu và thông tin hiệu chuẩn cần thiết cho Reviewer. `exam-context.md` phải đủ ngắn để phiên B đọc nhanh, gồm:
+Hoàn tất `exam-context.md` cùng `exam.md`. Ghi đủ thông tin để Reviewer và Reviser làm việc từ file mà không cần lịch sử trao đổi:
 
-- Yêu cầu thực tế: học phần, loại đề, ngôn ngữ, phạm vi, cấu trúc, độ khó mục tiêu và mốc so sánh, thang hiệu chuẩn 1–5 đã dùng và profile phân bố độ khó mục tiêu, thời lượng/điểm/công cụ nếu đã biết.
-- Các nguồn đã dùng: đường dẫn tuyệt đối hoặc tên/định danh tệp đính kèm, vai trò, phạm vi đã đọc và phiên bản/kỳ thi nếu biết. Ghi cách chọn hoặc tổng hợp nguồn, trọng số nếu có, cùng những quyết định được người dùng xác nhận hoặc giao model tự quyết. Không bịa đường dẫn cho tệp đính kèm.
+- **Yêu cầu đã chốt.** Học phần, loại đề, ngôn ngữ, phạm vi, cấu trúc, thời lượng, điểm, quy ước và công cụ được phép nếu đã biết. Ghi cả những quyết định người dùng giao agent tự quyết.
+- **Hiệu chuẩn độ khó.** Mốc mức 1, trường hợp có hoặc không có đề tham chiếu, căn cứ và thang đã hiệu chuẩn cho đủ mức 1–5 của lượt này theo mục 2. Ghi mức mục tiêu và profile phân bố mục tiêu của toàn đề, theo phần hoặc nhóm câu nếu phù hợp.
+- **Nguồn.** Đường dẫn tuyệt đối hoặc tên/định danh tệp đính kèm, vai trò, phạm vi đã đọc và phiên bản/kỳ thi nếu biết. Ghi cách chọn hoặc tổng hợp nguồn và trọng số nếu có. Nếu dùng bản sao của tệp đính kèm để bàn giao, ghi đường dẫn truy cập được cùng tên/định danh gốc. Không bịa đường dẫn cho tệp đính kèm.
 - Căn cứ hoặc giả định khi thiếu đề chính thức; điểm còn chưa xác minh và thay đổi do người dùng chỉ định.
-- Tên file đề, cách cung cấp đáp án và các yêu cầu trình bày đặc biệt của lượt này.
+- Tên file đề, cách trình bày đáp án ở bản cuối và các yêu cầu trình bày đặc biệt của lượt này.
+
+Để Reviewer tự đánh giá độc lập, không ghi lời giải, đáp án tự rà soát, phân bố mức khó thực tế hoặc nhãn mức khó từng câu do Generator tự chấm.
 
 Nếu tạo nhiều đề, ghi chung bối cảnh khi phù hợp nhưng đặt tên riêng rõ ràng; mỗi đề đáp ứng cấu trúc và mức khó, tránh chỉ hoán đổi câu hoặc thay số giữa các đề trừ khi người dùng muốn các mã đề tương đương.
