@@ -30,7 +30,7 @@ Multiple source types can be used together when needed.
 
 One request to create an exam runs `Generate → Review → Revise → Export PDF` by default. The parent agent generates the exam and coordinates the workflow. For long source materials, it may delegate source analysis or drafting to supporting agents.
 
-Generate writes the question-only `exam.md` and the shared specification `exam-context.md` with the agreed requirements, sources, calibrated difficulty scale, and target profile. An independent Reviewer solves the exam and records its answers and findings in `review.md`. A separate Reviser checks the findings, corrects the exam, finalizes the answers in the requested format, and exports `exam.pdf` from the finalized `exam-final.md`. Each of these two agents starts with a fresh context and receives only the instructions and inputs needed for its task.
+Generate writes the question-only `exam.md` and the shared specification `exam-context.md` with the agreed requirements, sources, calibrated difficulty scale, and target profile. For exams with multiple-choice options, Generate extracts them into the intermediate `exam-options.md`. An independent Reviewer records a blind review of those options in `review-blind.md` before reading the exam or source materials, then solves the exam and records its answers and findings in `review.md`. A separate Reviser checks the findings, corrects the exam, finalizes the answers in the requested format, and exports `exam.pdf` from the finalized `exam-final.md`. Each of these two agents starts with a fresh context and receives only the instructions and inputs needed for its task.
 
 You can also request any stage on its own when its inputs are available.
 

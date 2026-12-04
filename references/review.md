@@ -1,8 +1,18 @@
 # Bước 2 — Kiểm định Markdown/text
 
+### Blind review phương án trắc nghiệm
+
+Bắt đầu bằng việc đọc `exam-options.md`. Thực hiện và lưu kết quả blind review vào `review-blind.md` trước khi tiếp nhận nội dung đề bài, bản đặc tả, tài liệu nguồn và đáp án.
+
+Đánh giá khả năng nhận diện đáp án hoặc loại trừ phương án chỉ dựa trên các lựa chọn. Xem xét cấu trúc, độ dài, ký hiệu, độ chính xác số liệu, giọng văn, mức độ quả quyết, điều kiện đi kèm và mức độ đầy đủ của lập luận. Mức độ kiểm tra tùy thuộc vào bản chất của phương án.
+
+Ghi rõ câu/ý, phương án được dự đoán hoặc loại trừ và căn cứ đối với những trường hợp phát hiện dấu hiệu. Chỉ đưa ra dự đoán khi có căn cứ.
+
+Với đề có sẵn, agent điều phối chuẩn bị `exam-options.md` từ bản đề cần kiểm định trước khi Reviewer tiếp nhận nội dung. Bỏ qua blind review nếu đề không có phương án trắc nghiệm.
+
 ## Đầu vào và phạm vi
 
-Đọc toàn bộ phần đề bài cần kiểm định, `exam-context.md` nếu có, yêu cầu hiện tại, các nguồn đã chọn và tài liệu bổ trợ liên quan theo sources.md. Trong quy trình đầy đủ, Reviewer nhận đề và bản đặc tả từ agent cha trong ngữ cảnh độc lập.
+Đọc toàn bộ đề bài cần kiểm định, `exam-context.md` nếu có, yêu cầu hiện tại, toàn bộ nội dung các nguồn đã chọn và tài liệu bổ trợ liên quan theo `sources.md`. Trực tiếp mở và xem tất cả ảnh học thuật liên quan trong phạm vi nguồn đã chốt. Ghi nhận những phần nguồn chưa thể đọc hoặc xác minh. Trong quy trình đầy đủ, Reviewer nhận các đầu vào từ agent cha trong ngữ cảnh độc lập.
 
 Xác định mức khó và profile mục tiêu từ `exam-context.md`. Yêu cầu mới rõ ràng của người dùng được ưu tiên. Nếu đề đầu vào có dòng `Mức khó yêu cầu`, dùng làm thông tin bổ sung. Nếu dòng này và context mâu thuẫn mà chưa rõ yêu cầu nào đã chốt, hỏi lại. Nếu không có thông tin mức khó ở bất kỳ đầu vào nào, vẫn kiểm tra nội dung và chỉ hỏi mức khó khi cần kết luận đề đạt mục tiêu. Phần tổng quan báo cáo ghi mục tiêu độ khó đã dùng hoặc giới hạn đánh giá khi thiếu căn cứ.
 
@@ -16,7 +26,7 @@ Tự giải hoặc đánh giá từng câu từ đề bài với các điều ki
 
 - Kiểm tra đủ dữ kiện, mô hình/quy ước, ký hiệu, đơn vị, độ chính xác, ngữ liệu, bảng/code và mô tả hình. Câu phải làm được với kiến thức/công cụ được phép.
 - Với trắc nghiệm, kiểm tra từng lựa chọn, số đáp án đúng theo dạng câu và cơ sở chuyên môn của phương án nhiễu. Xác định phần lời dẫn yêu cầu thí sinh chọn và rà những vế giải thích theo generate.md.
-- Để phát hiện lộ đáp án, đọc riêng các lựa chọn, tạm gác lời dẫn và đáp án có sẵn. Sau đó đọc lại cùng lời dẫn. Tìm lựa chọn nổi bật do cấu trúc, độ dài, ký hiệu, độ chính xác số liệu, giọng văn, mức độ quả quyết, điều kiện đi kèm hoặc mức độ đầy đủ của lập luận. Chẳng hạn, ba phương án sai cùng khẳng định tuyệt đối còn một phương án nói có điều kiện, hoặc một phương án duy nhất nhắc đủ mọi tiêu chí của lời dẫn. Xét cả câu và cả bộ lựa chọn để phân biệt dấu hiệu về cách viết với khác biệt cần thiết về chuyên môn. Nếu dấu hiệu giúp đoán đúng hoặc loại phần lớn lựa chọn mà chưa cần dùng kiến thức đang được kiểm tra, nêu rõ lựa chọn và dấu hiệu cần sửa trước khi câu có thể được đánh giá đạt.
+- Đối chiếu kết quả blind review với lời dẫn và đáp án tự giải. Xem xét sự khác biệt giữa các phương án để phân biệt dấu hiệu về cách viết với khác biệt cần thiết về chuyên môn, đồng thời kiểm tra những dấu hiệu phát sinh từ quan hệ giữa lời dẫn và phương án. Nếu dấu hiệu giúp đoán đúng hoặc loại phần lớn lựa chọn mà chưa cần vận dụng kiến thức đang được kiểm tra, nêu rõ lựa chọn, căn cứ và hướng xử lý.
 - Với câu trắc nghiệm có lựa chọn ghép, thử bỏ qua lần lượt từng thành phần mà câu chủ đích đánh giá. Nếu phần còn lại đã đủ để chọn duy nhất đáp án, xác định phần bị bỏ qua có vai trò gì. Với thành phần là mục tiêu đánh giá, chỉnh lời dẫn hoặc bộ lựa chọn để thí sinh thực sự phải xét đến nó. Với thành phần chỉ bổ trợ, cân nhắc rút gọn cả lời dẫn và lựa chọn. Ghi nhận lỗi khi đường tắt làm mất một phần năng lực mà câu định kiểm tra. Với bài tự luận hoặc câu có chấm điểm theo ý, đánh giá từng yêu cầu theo vai trò trong lời giải và cấu trúc đề đã chốt.
 - Với tự luận/câu mở: kiểm tra độ rõ của yêu cầu, tiêu chí/ý đáp án, cách trả lời thay thế hợp lệ và điểm nếu có. Không bác đáp án chỉ vì nó khác cách giải dự kiến.
 - Kiểm tra thực chất mức khó: đòi hỏi suy luận gì, có vượt phạm vi không, có chỉ tăng độ dài tính toán hay đánh đố câu chữ không. Đánh giá từng câu hoặc nhóm câu theo thang đã hiệu chuẩn, xét độ sâu suy luận, mức tự lựa chọn phương pháp, mức kết hợp kiến thức, độ mới của tình huống và xử lý điều kiện/trường hợp; không coi việc tăng tải tính toán đơn thuần là tăng mức tương ứng. Đánh giá tương đối với mốc đã ghi trong context; không áp chuẩn ngang đề gốc khi người dùng đã chọn chặn 10.
@@ -35,5 +45,6 @@ Xuất `review.md`, gồm:
 3. Đáp án tự giải cho mọi câu/ý. Ghi lựa chọn hoặc kết quả theo dạng câu. Với tự luận và câu mở, ghi kết quả, ý chính hoặc tiêu chí chấp nhận, kèm điểm theo ý nếu đã xác định. Nêu căn cứ ngắn khi cần xác minh. Nếu câu thiếu dữ kiện, có nhiều đáp án ngoài chủ ý hoặc chưa thể kết luận, ghi rõ vấn đề và các kết quả có căn cứ.
 4. Đánh giá toàn đề về cấu trúc, bao phủ, độ khó, thời lượng nếu có, tính nguyên bản và đáp án.
 5. Danh sách ưu tiên: lỗi làm câu không hợp lệ hoặc ngoài phạm vi trước, rồi vấn đề chất lượng, sau đó gợi ý tùy chọn.
+6. Kết quả blind review và các vấn đề được xác minh sau khi đối chiếu với đáp án tự giải.
 
 Chỉ phân tích và viết báo cáo. Không sửa file đề, không xuất đề thay thế, không dựng hình hoặc PDF. Không đánh dấu toàn đề “đạt” khi vẫn còn phần quan trọng chưa kiểm tra.

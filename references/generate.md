@@ -106,6 +106,10 @@ Xuất `exam.md` theo tiêu đề quy định trong SKILL.md, gồm hướng d�
 
 Giữ đáp án và lời giải tự kiểm tra trong quá trình làm việc. `exam.md` không chứa đáp án, lời giải, dấu hiệu đánh dấu lựa chọn đúng, nguồn của từng câu hoặc ghi chú bàn giao. Mức khó được ghi trong `exam-context.md`.
 
+### Phương án trắc nghiệm phục vụ kiểm định
+
+Nếu đề có phương án trắc nghiệm, sau khi hoàn tất `exam.md`, trích xuất các phương án sang `exam-options.md`. File chỉ chứa số hoặc định danh câu/ý và nguyên văn toàn bộ phương án tương ứng, giữ đúng thứ tự, công thức và định dạng có ý nghĩa. Kiểm tra tính đầy đủ và sự tương ứng với `exam.md` trước khi bàn giao.
+
 ### Bản đặc tả `exam-context.md`
 
 Hoàn tất `exam-context.md` cùng `exam.md`. Ghi đủ thông tin để Reviewer và Reviser làm việc từ file mà không cần lịch sử trao đổi:

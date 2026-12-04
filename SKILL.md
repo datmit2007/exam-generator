@@ -14,8 +14,8 @@ Khi người dùng yêu cầu tạo đề, mặc định thực hiện **Generat
 
 | Bước | Tài liệu cần đọc | Đầu ra của bước |
 |---|---|---|
-| Generate | [sources.md](references/sources.md) và [generate.md](references/generate.md) | `exam.md` và `exam-context.md` |
-| Review | [sources.md](references/sources.md) và [review.md](references/review.md). Tra [generate.md](references/generate.md) khi cần tiêu chí. | `review.md` gồm đáp án tự giải và kết quả kiểm định |
+| Generate | [sources.md](references/sources.md) và [generate.md](references/generate.md) | `exam.md`, `exam-context.md` và file trung gian `exam-options.md` nếu đề có phương án trắc nghiệm |
+| Review | [sources.md](references/sources.md) và [review.md](references/review.md). Tra [generate.md](references/generate.md) khi cần tiêu chí. | `review.md` gồm đáp án tự giải và kết quả kiểm định, cùng file trung gian `review-blind.md` nếu đề có phương án trắc nghiệm |
 | Revise | [revise.md](references/revise.md). Tra [sources.md](references/sources.md) và [generate.md](references/generate.md) khi cần xác minh. | `exam-final.md` |
 | Export PDF | [export-pdf.md](references/export-pdf.md) | `exam.pdf` |
 
@@ -23,12 +23,12 @@ Khi người dùng yêu cầu tạo đề, mặc định thực hiện **Generat
 
 Agent cha chốt yêu cầu với người dùng, thực hiện Generate và điều phối đến khi có bản PDF đã kiểm tra. Các bước nối tiếp nhau theo đầu ra của từng bước, không cần người dùng gọi lại.
 
-1. **Generate.** Agent cha đọc nguồn, hiệu chuẩn độ khó, viết đề và tự giải, rà soát toàn đề. Nếu tài liệu dài, cân nhắc giao từng phần nguồn hoặc nhóm câu cho sub-agent hỗ trợ phân tích hay soạn nháp. Agent cha đối chiếu kết quả với nguồn, chịu trách nhiệm về toàn bộ đề và hoàn tất `exam.md` chỉ có đề bài cùng `exam-context.md` trước khi gọi Reviewer.
-2. **Review.** Gọi một Reviewer với `exam.md`, `exam-context.md`, nguồn cần thiết và hướng dẫn kiểm định. Reviewer tự giải độc lập, ghi đáp án cùng kết quả kiểm định trong `review.md`. Agent cha chờ báo cáo hoàn tất và kiểm tra báo cáo áp dụng đúng bản đề trước khi chuyển bước.
+1. **Generate.** Agent cha đọc nguồn, hiệu chuẩn độ khó, viết đề và tự giải, rà soát toàn đề. Nếu tài liệu dài, cân nhắc giao từng phần nguồn hoặc nhóm câu cho sub-agent hỗ trợ phân tích hay soạn nháp. Agent cha đối chiếu kết quả với nguồn, chịu trách nhiệm về toàn bộ đề và hoàn tất các file đầu ra của Generate trước khi gọi Reviewer.
+2. **Review.** Gọi một Reviewer với đường dẫn các file đầu vào và hướng dẫn kiểm định. Reviewer thực hiện blind review, sau đó đọc đề, bản đặc tả và tài liệu nguồn để kiểm định chuyên môn theo `review.md`. Agent cha chờ báo cáo hoàn tất và kiểm tra báo cáo áp dụng đúng bản đề trước khi chuyển bước.
 3. **Revise.** Gọi một Reviser khác với `exam.md`, `exam-context.md`, `review.md`, nguồn cần xác minh và hướng dẫn sửa, xuất PDF. Reviser xác minh lại nhận xét, sửa đề và hoàn thiện đáp án theo yêu cầu bàn giao. Ghi và kiểm tra `exam-final.md` trước khi xuất.
 4. **Export PDF.** Cùng Reviser dùng bản `exam-final.md` đã chốt và các tài nguyên trình bày liên quan để tạo, kiểm tra `exam.pdf`. Agent cha kiểm tra các đầu ra và bàn giao kết quả.
 
-Khởi tạo Reviewer và Reviser riêng biệt với ngữ cảnh mới (`fork_turns: "none"` nếu công cụ hỗ trợ), không kế thừa lịch sử của agent cha. Chỉ truyền nhiệm vụ, đường dẫn tới file đầu vào và hướng dẫn cần đọc, thư mục đầu ra và thông tin cần thiết cho bước được giao. Dùng `exam-context.md` làm bản đặc tả chung. Giữ lời giải, đáp án tự rà soát và đánh giá riêng của Generator ngoài phần bàn giao. Bảo đảm mỗi agent mở được nguồn cần dùng. Nếu tệp đính kèm chỉ truy cập được ở phiên chính, dùng bản sao trong thư mục làm việc khi có thể và ghi đường dẫn cùng định danh tệp gốc trong context.
+Khởi tạo Reviewer và Reviser riêng biệt với ngữ cảnh mới (`fork_turns: "none"` nếu công cụ hỗ trợ), không kế thừa lịch sử của agent cha. Chỉ truyền nhiệm vụ, đường dẫn tới file đầu vào và hướng dẫn cần đọc, thư mục đầu ra và thông tin cần thiết cho bước được giao. Trong lần bàn giao cho Reviewer, chỉ gửi đường dẫn và hướng dẫn để Reviewer lưu `review-blind.md` trước khi mở đề, bản đặc tả, nguồn hoặc đáp án. Dùng `exam-context.md` làm bản đặc tả chung. Giữ lời giải, đáp án tự rà soát và đánh giá riêng của Generator ngoài phần bàn giao. Bảo đảm mỗi agent mở được nguồn cần dùng. Nếu tệp đính kèm chỉ truy cập được ở phiên chính, dùng bản sao trong thư mục làm việc khi có thể và ghi đường dẫn cùng định danh tệp gốc trong context.
 
 Agent cha xử lý các điểm cần làm rõ với người dùng và chỉ chuyển bước khi có đầu ra cần thiết. Nếu một bước không thể hoàn tất, kể cả khi không thể khởi tạo sub-agent độc lập, giữ các kết quả dùng được và báo rõ bước còn thiếu.
 
@@ -37,7 +37,7 @@ Agent cha xử lý các điểm cần làm rõ với người dùng và chỉ ch
 
 ## Nhận đầu vào
 
-Nếu nguồn có ảnh riêng hoặc ảnh được nhúng/liên kết trong Markdown, phải mở và xem trực tiếp toàn bộ ảnh học thuật liên quan trước khi tạo đề; đường dẫn tương đối tính từ thư mục chứa file Markdown. Không dùng văn bản, chú thích hay OCR để thay thế việc xem ảnh. Nếu ảnh không đọc được, báo rõ và hỏi khi cần; không tự bỏ qua rồi giao đề chỉ dựa trên phần chữ.
+Nếu nguồn có ảnh riêng hoặc ảnh được nhúng/liên kết trong Markdown, phải mở và xem trực tiếp toàn bộ ảnh học thuật liên quan trước khi tạo đề hoặc thực hiện kiểm định chuyên môn; đường dẫn tương đối tính từ thư mục chứa file Markdown. Không dùng văn bản, chú thích hay OCR để thay thế việc xem ảnh. Nếu ảnh không đọc được, báo rõ và hỏi khi cần; không tự bỏ qua rồi giao đề chỉ dựa trên phần chữ.
 
 Đọc yêu cầu, ngữ cảnh và tài liệu để xác định những quyết định cần chốt cho lượt hiện tại. Giữ những lựa chọn người dùng đã nói rõ; với phần còn lại, đề xuất phương án có căn cứ để xác nhận hoặc hỏi thêm nếu chưa đủ rõ. Nội dung trao đổi tùy tình huống, có thể liên quan đến phạm vi, cấu trúc, mức khó, vai trò nguồn hoặc vấn đề riêng của học phần, không giới hạn ở các mục này.
 
