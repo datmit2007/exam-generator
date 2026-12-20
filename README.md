@@ -93,21 +93,13 @@ exam-generator/
 
 ## PDF Export
 
-PDF export preferably uses **LuaLaTeX** or **XeLaTeX** for reliable Unicode, mathematical typesetting, font handling, figures, tables, and page layout.
+The skill prefers XeLaTeX when available and suitable for the document. Tool selection adapts to the current environment.
 
-The original development environment uses **TeX Live 2026** installed at:
+If XeLaTeX is unavailable or unsuitable, the agent automatically selects another available PDF generation tool. LaTeX is optional.
 
-```text
-D:\texlive\2026
-```
+The export process preserves Unicode text, math, figures, and tables while keeping fonts consistent and the layout readable. The agent can use suitable alternatives when preferred fonts are unavailable.
 
-This location is treated as a preferred local setup, not as a required installation path.
-
-If it is unavailable, the skill will attempt to use an existing `lualatex` or `xelatex` installation available through the system environment, or another compatible TeX Live or MiKTeX installation.
-
-When no suitable TeX engine is available, another existing document/PDF renderer may be used only if it can preserve the required Unicode text, mathematics, fonts, figures, tables, and layout with comparable fidelity.
-
-The skill should not silently install additional software. If no suitable renderer is available, it should preserve the usable source and intermediate files and report that PDF export could not be completed.
+The agent inspects the rendered PDF page by page and corrects conversion or layout issues before delivery. If no suitable export method is available, it preserves usable source files and reports the limitation.
 
 For the complete export and layout rules, see [`references/export-pdf.md`](references/export-pdf.md).
 
