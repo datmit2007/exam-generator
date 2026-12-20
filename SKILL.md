@@ -11,10 +11,12 @@ Hướng dẫn và tên file của skill dùng chung cho mọi môn; ngôn ngữ
 
 Khi người dùng yêu cầu tạo đề, mặc định thực hiện **Generate → Review → Revise → Export PDF** trong một lần gọi skill. Nếu chỉ yêu cầu một bước, thực hiện bước đó với đầu vào tương ứng. Yêu cầu chỉ tạo đề Markdown dừng ở Generate.
 
+Đường dẫn trong cột đầu ra là đường dẫn tương đối so với thư mục của lượt. Chỉ tạo tệp và thư mục cần cho các bước thực hiện.
+
 | Bước | Tài liệu cần đọc | Đầu ra của bước |
 |---|---|---|
-| Generate | [sources.md](references/sources.md) và [generate.md](references/generate.md) | `exam.md`, `exam-context.md` và file trung gian `exam-options.md` nếu đề có phương án trắc nghiệm |
-| Review | [sources.md](references/sources.md) và [review.md](references/review.md). Tra [generate.md](references/generate.md) khi cần tiêu chí. | `review.md` gồm đáp án tự giải và kết quả kiểm định, cùng file trung gian `review-blind.md` nếu đề có phương án trắc nghiệm |
+| Generate | [sources.md](references/sources.md) và [generate.md](references/generate.md) | `work/exam.md`, `work/exam-context.md` và `work/exam-options.md` nếu đề có phương án trắc nghiệm |
+| Review | [sources.md](references/sources.md) và [review.md](references/review.md). Tra [generate.md](references/generate.md) khi cần tiêu chí. | `work/review.md` gồm đáp án tự giải và kết quả kiểm định, cùng `work/review-blind.md` nếu đề có phương án trắc nghiệm |
 | Revise | [revise.md](references/revise.md). Tra [sources.md](references/sources.md) và [generate.md](references/generate.md) khi cần xác minh. | `exam-final.md` |
 | Export PDF | [export-pdf.md](references/export-pdf.md) | `exam.pdf` |
 
@@ -27,7 +29,7 @@ Agent cha chốt yêu cầu, thực hiện Generate và điều phối toàn b�
 3. **Revise.** Gọi một Reviser khác với `exam.md`, `exam-context.md`, `review.md` và nguồn cần thiết. Reviser thực hiện `revise.md`, hoàn tất và kiểm tra `exam-final.md` trước khi xuất PDF.
 4. **Export PDF.** Cùng Reviser xuất và kiểm tra `exam.pdf` từ `exam-final.md` theo `export-pdf.md`. Agent cha kiểm tra đầu ra và bàn giao.
 
-Khởi tạo Reviewer và Reviser riêng biệt với ngữ cảnh mới (`fork_turns: "none"` nếu hỗ trợ), không kế thừa lịch sử agent cha. Chỉ bàn giao nhiệm vụ, đường dẫn đầu vào, hướng dẫn, thư mục đầu ra và thông tin cần thiết.
+Khởi tạo Reviewer và Reviser riêng biệt với ngữ cảnh mới (`fork_turns: "none"` nếu hỗ trợ), không kế thừa lịch sử agent cha. Chỉ bàn giao nhiệm vụ, đường dẫn đầu vào và đầu ra của bước, hướng dẫn và thông tin cần thiết.
 
 Nếu đề có phương án trắc nghiệm, chỉ bàn giao cho Reviewer nhiệm vụ, hướng dẫn và đường dẫn tệp. Hoàn tất `review-blind.md` chỉ từ `exam-options.md` trước khi tiếp cận nội dung đề, bản đặc tả, nguồn hoặc đáp án. Nếu đề không có phương án trắc nghiệm, bỏ qua blind review. Dùng `exam-context.md` làm bản đặc tả chung. Không bàn giao lời giải, đáp án tự rà soát hoặc đánh giá riêng của Generator.
 
@@ -61,4 +63,5 @@ Chỉ dùng nguồn người dùng cung cấp hoặc chỉ định để xác l�
 - `exam.md` chỉ chứa tiêu đề, các dòng thông tin chính thức dưới tiêu đề theo quy định trên, hướng dẫn làm bài cần thiết, ngữ liệu và câu hỏi theo cấu trúc đã chốt. Không đưa đáp án, lời giải hay thông tin bàn giao vào file này. Reviewer ghi đáp án kiểm định trong `review.md`. Reviser hoàn thiện đề và đáp án cuối theo [revise.md](references/revise.md).
 - `exam-context.md` là bản đặc tả của một lượt tạo do Generator lập. Ghi đủ yêu cầu đã chốt, thang hiệu chuẩn cả năm mức, profile mục tiêu, nguồn và giới hạn liên quan theo [generate.md](references/generate.md).
 - Lưu đầu ra vào nơi người dùng chỉ định. Nếu chưa có, dùng folder output của chat nếu có; nếu không thì `outputs/exams/<môn>/<loại-đề>/<lượt>/` trong workspace được phép ghi. Mỗi lượt có folder riêng; không ghi vào nguồn hay ghi đè kết quả của lượt khác.
+- Đặt `exam-final.md` và `exam.pdf` ngay trong thư mục của lượt tạo. Lưu các tệp Generate và Review vào `work/` theo bảng trên. Lưu tệp biên dịch, hình dựng và tài nguyên phục vụ xuất PDF vào `build/`.
 - Bàn giao link đầu ra theo yêu cầu và nêu ngắn các giới hạn còn ảnh hưởng. Nếu người dùng chỉ nhận đề, giữ báo cáo chứa đáp án làm tài liệu kiểm định nội bộ. Không đưa ghi chú kỹ thuật hay tệp biên dịch phụ vào phần đề.

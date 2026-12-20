@@ -47,4 +47,4 @@ Render và quan sát từng trang của chính PDF đã xuất. Đối chiếu v
 
 Khắc phục lỗi chuyển đổi và dàn trang, xuất lại PDF và kiểm tra các trang bị ảnh hưởng, kể cả các trang thay đổi do dồn trang. Không sửa Markdown đầu vào. Nếu không thể quan sát PDF, ghi rõ giới hạn kiểm tra và không khẳng định đã kiểm tra đầy đủ.
 
-Bàn giao `exam.pdf` cuối cùng khi xuất thành công. Giữ các tệp trung gian cần thiết trong folder riêng của lượt xuất. Nếu đã thử các phương án khả dụng mà vẫn không thể tạo PDF đạt yêu cầu, bàn giao nguồn và tệp trung gian sử dụng được, nêu rõ giới hạn; không tuyên bố xuất thành công.
+Bàn giao `exam.pdf` trong thư mục đầu ra của lượt khi xuất thành công. Giữ tệp biên dịch, hình dựng và tài nguyên phục vụ xuất PDF trong thư mục con `build/` của lượt đó. Nếu đã thử các phương án khả dụng mà vẫn không thể tạo PDF đạt yêu cầu, bàn giao nguồn và tệp trung gian sử dụng được, nêu rõ giới hạn; không tuyên bố xuất thành công.
